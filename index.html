@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Project Portal — Sign in</title>
+  <title>Project Portal - Sign in</title>
   <style>
     :root {
       --bg: #f4f6f8; --card: #fff; --ink: #1a1d21; --muted: #667;
@@ -38,7 +38,7 @@
       border: 0; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer;
     }
 
-    /* Evidence panel — laid out to be screenshotted straight into a report. */
+    /* Evidence panel - laid out to be screenshotted straight into a report. */
     .evidence {
       background: var(--card); border: 1px solid var(--line); border-radius: 10px;
       width: 100%; max-width: 680px; margin-top: 28px; overflow: hidden;
@@ -72,7 +72,7 @@
 
   <div class="evidence">
     <header>
-      Proof-of-concept landing page — authorised security testing
+      Proof-of-concept landing page: authorised security testing
       <span>Nothing here is transmitted or stored. Values shown below stay in this browser.</span>
     </header>
     <table><tbody id="rows"></tbody></table>
@@ -107,7 +107,7 @@
       // finding, but a cross-origin 302 often suppresses it via the origin's
       // Referrer-Policy. Say so plainly rather than showing a blank.
       row('Referrer', document.referrer,
-          'not sent — the origin’s Referrer-Policy suppressed it (this does not invalidate the finding)');
+          'not sent: the origin's Referrer-Policy suppressed it (this does not invalidate the finding)');
 
       var params = [];
       new URLSearchParams(location.search).forEach(function (v, k) {
@@ -131,7 +131,7 @@
         td.textContent =
           'username = ' + (u || '(empty)') + '\n' +
           'password = ' + (p ? '•'.repeat(p.length) + '  (' + p.length + ' chars)' : '(empty)');
-        q('#login button').textContent = 'Captured — see evidence panel';
+        q('#login button').textContent = 'Captured, see evidence panel';
         credRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
 
