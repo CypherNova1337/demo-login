@@ -8,7 +8,7 @@ landed, what sent it there, and what a credential form on that origin would
 have collected. No server, no build, no dependencies.
 
 > **Authorised testing only.** Use it against applications you own or hold
-> written permission to test. The page imitates no real organisation — keep it
+> written permission to test. The page imitates no real organisation - keep it
 > that way unless a signed scope says otherwise.
 
 ---
@@ -27,7 +27,7 @@ Working locally instead:
 python3 -m http.server 8000     # then http://127.0.0.1:8000/
 ```
 
-A gist will not work — `gist.githubusercontent.com` serves raw files as
+A gist will not work - `gist.githubusercontent.com` serves raw files as
 `text/plain`, so you get markup instead of a rendered page.
 
 ---
@@ -37,11 +37,11 @@ A gist will not work — `gist.githubusercontent.com` serves raw files as
 | Finding | How to use the page | What the panel shows |
 |---|---|---|
 | **Open redirect** | `?returnUrl=`, `?next=`, `?url=`, `?dest=`, `?continue=`, `?redirect=` → your Pages URL | **Landing URL** on your origin, **Referrer** naming the target's page |
-| **OAuth / OIDC `redirect_uri`** | Swap `redirect_uri` for your URL and follow the flow | **Query parameters** — a leaked `code` or `state` lands here in full |
+| **OAuth / OIDC `redirect_uri`** | Swap `redirect_uri` for your URL and follow the flow | **Query parameters**: a leaked `code` or `state` lands here in full |
 | **SAML `RelayState`** | Set `RelayState` to your URL | Landing URL plus whatever the IdP forwarded |
 | **Reverse tabnabbing** | Get the target to open your URL via `target="_blank"` | **Context** flags `window.opener is set` |
 | **Framed login / clickjacking** | `<iframe src="https://target/...">` pointing at a redirect to your URL | **Context** flags `rendered inside an iframe` |
-| **Post-auth redirect** | Set the post-login `next` parameter, then authenticate | Landing URL — the session lands off-origin |
+| **Post-auth redirect** | Set the post-login `next` parameter, then authenticate | Landing URL - the session lands off-origin |
 | **Referer leakage** | Any redirect off the target | **Referrer** shows exactly what the target leaked |
 
 The login form matters for all of them. Landing on a blank page proves a
@@ -57,27 +57,27 @@ account-takeover narrative a triager will act on.
 | **Evidence ID** | Random per load. Quote it so a screenshot ties to one specific test. |
 | **Landed at** | UTC timestamp. |
 | **Landing URL** | The full URL the browser ended on, including everything the redirect carried. |
-| **Referrer** | The page that sent the browser here — the single strongest artefact. |
+| **Referrer** | The page that sent the browser here - the single strongest artefact. |
 | **Query parameters** | Parsed out, so a leaked token is legible in the screenshot. |
 | **Context** | Iframe and `window.opener` flags. |
 | **Form captured** | Appears on submit: username, and the password's length only. |
 
 **An empty Referrer is normal.** A cross-origin `302` usually arrives with none,
 because the origin's `Referrer-Policy` strips it. The page says so rather than
-showing a blank cell, so a reviewer doesn't read a gap as a failed PoC. The
+showing a blank cell, so a reviewer doesnt read a gap as a failed PoC. The
 landing URL carries the finding on its own.
 
 **Nothing is transmitted.** The captured row is rendered from the browser's own
 DOM. Submitting shows what *would* have been harvested without the page ever
-collecting it — which is what you want when demonstrating against a real user's
+collecting it - which is what you want when demonstrating against a real user's
 session.
 
 ---
 
 ## Out-of-band logging
 
-For redirects that fire later — a stored `returnUrl`, an email link, an admin
-who opens it next Tuesday — add a collector:
+For redirects that fire later, a stored `returnUrl`, an email link, an admin
+who opens it next Tuesday: add a collector:
 
 ```
 https://<user>.github.io/demo-login/?c=abc123.oast.fun
@@ -118,7 +118,7 @@ Then write it up like this:
 > credential form on infrastructure the attacker controls, after the target's
 > own login flow has vouched for the link.
 
-The screenshot does the arguing — the form and the evidence panel fit one
+The screenshot does the arguing: the form and the evidence panel fit one
 capture.
 
 ---
@@ -127,10 +127,10 @@ capture.
 
 `index.html` is one file. The two things worth changing per engagement:
 
-* **The heading** — "Project Portal" is deliberately generic. Match the client's
+* **The heading** - "Project Portal" is deliberately generic. Match the client's
   own naming only when the signed scope covers it, and never a third party's
   brand.
-* **The fields** — swap in whatever the real login asks for.
+* **The fields**, swap in whatever the real login asks for.
 
 The evidence panel reads the form directly, so added fields are picked up
 without touching the script.
